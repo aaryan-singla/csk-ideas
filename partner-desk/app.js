@@ -1,4 +1,4 @@
-import {SEASON,HOME,TEAMS,SERIES,ETIHAD,CREDITS,BRANDS} from './data.js';
+import {SEASON,HOME,TEAMS,SERIES,ETIHAD,CREDITS,BRANDS} from './data.js?v=2';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=n=>Math.round(n).toLocaleString('en-IN');
 export const rs=x=>{const a=Math.abs(x),s=x<0?'\u2212':'';return s+(a>=1e7?'₹'+(a/1e7).toFixed(2).replace(/0$/,'')+' crore':a>=1e5?'₹'+(a/1e5).toFixed(1).replace('.0','')+' lakh':'₹'+N(a))};
 const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2},day=(d,y=1)=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{})});
@@ -97,9 +97,9 @@ function route(first){const h=location.hash.slice(1);page=V[h]?h:'overview';rend
 $('foot').innerHTML=`<p>By Aaryan Pawan Singla, IIM Shillong.</p><p>Sources: Cricsheet for matches, each team\u2019s YouTube channel for views, public announcements for partner lists, The Signal for reported deal prices, Oneindia for rival offers, The Core and JewelBuzz for Kalyan, BCCI papers of 2018 and 2020 for league rights.</p>`;
 let pdfOK=true,DL=null;addEventListener('hashchange',()=>route());
 document.addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){key=o.dataset.open;P={...PRE[key]};yr='2026';idx=-1}const b=e.target.closest('[data-pdf]');if(!b)return;b.disabled=true;const t=b.textContent;b.textContent='Making the PDF';try{const f=await report(b.dataset.pdf);await DL.save({filename:f.name,data:f.blob});toast('Saved')}catch(x){console.warn(x);toast('The PDF was not saved. Please try again.')}b.disabled=false;b.textContent=t});
-export async function report(k){const R=await import('./report.js');return R.make(k,{P,S,calc:calc(),rows,years,off,fo,wd,rs,N,M:M(),sea:sea(),title:title(),med,E3,csk,ETIHAD,CREDITS,day,cost,s24})}
+export async function report(k){const R=await import('./report.js?v=2');return R.make(k,{P,S,calc:calc(),rows,years,off,fo,wd,rs,N,M:M(),sea:sea(),title:title(),med,E3,csk,ETIHAD,CREDITS,day,cost,s24})}
 route(true);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(page==='pitch')uPitch()},150)});
 DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),l=document.createElement('a');l.href=u;l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
-try{await Promise.race([Promise.all([800,700,600].map(w=>document.fonts.load(`${w} 40px Figtree`))),new Promise(r=>setTimeout(r,2500))]);const {createStage}=await import('./stage.js'),step=async p=>{$('lb')?.style.setProperty('--p',p+'%');await new Promise(r=>setTimeout(r,12))};
+try{await Promise.race([Promise.all([800,700,600].map(w=>document.fonts.load(`${w} 40px Figtree`))),new Promise(r=>setTimeout(r,2500))]);const {createStage}=await import('./stage.js?v=2'),step=async p=>{$('lb')?.style.setProperty('--p',p+'%');await new Promise(r=>setTimeout(r,12))};
  S=await createStage($('stage'),{small:Math.min(innerWidth,window.screen?.width||9999)<700,step});screen();S.shift(page==='overview'&&innerWidth>1000?.15:0);if(page==='overview'){S.go('air');screen(rows('2026').at(-1))}else cam('screen');$('load').style.opacity=0;setTimeout(()=>$('load')?.remove(),650)}catch(e){console.error('ground',e);if($('load'))$('load').innerHTML='<span>The 3D ground needs a browser with WebGL. Everything else works.</span>'}

@@ -1,6 +1,6 @@
 /* cricket gear, built to real sizes, and the movements of the players */
 import * as THREE from 'three';
-import {clip,lerpPose,POSE} from './people.js';
+import {clip,lerpPose,POSE} from './people.js?v=2';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o}),G=new THREE.Group().constructor;
 const mesh=(g,m,p,q)=>{const x=new THREE.Mesh(g,m);p&&x.position.set(...p);q&&x.rotation.set(...q);x.castShadow=true;return x};
 const tube=(pts,r,m)=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(a=>V(...a))),24,r,6),m);
